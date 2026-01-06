@@ -6,7 +6,7 @@
 }
 
 body {
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background-image: url(assets/images/Untitled-1\ copy.jpg);
     min-height: 100vh;
     padding: 20px;
 }
