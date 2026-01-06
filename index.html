@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timetable Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calendar-alt"></i> Timetable Generator</h1>
+            <p>Create your weekly schedule and export as PDF</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2><i class="fas fa-plus-circle"></i> Add Subjects</h2>
+                <div class="input-form">
+                    <div class="form-group">
+                        <label for="subjectName"><i class="fas fa-book"></i> Subject Name</label>
+                        <input type="text" id="subjectName" placeholder="e.g., Mathematics">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="day"><i class="fas fa-calendar-day"></i> Day</label>
+                            <select id="day">
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
+                                <option value="Sunday">Sunday</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="startTime"><i class="fas fa-clock"></i> Start Time</label>
+                            <input type="time" id="startTime" value="09:00">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="endTime"><i class="fas fa-clock"></i> End Time</label>
+                            <input type="time" id="endTime" value="10:00">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location"><i class="fas fa-map-marker-alt"></i> Location/Room (Optional)</label>
+                        <input type="text" id="location" placeholder="e.g., Room 101">
+                    </div>
+                    
+                    <button id="addSubjectBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Subject
+                    </button>
+                </div>
+            </section>
+
+            <!-- Preview Section -->
+            <section class="preview-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-table"></i> Timetable Preview</h2>
+                    <button id="generatePdfBtn" class="btn btn-success">
+                        <i class="fas fa-file-pdf"></i> Generate PDF
+                    </button>
+                </div>
+                
+                <div class="timetable-container">
+                    <div class="timetable" id="timetablePreview">
+                        <!-- Timetable will be generated here -->
+                        <div class="empty-state">
+                            <i class="fas fa-calendar-plus"></i>
+                            <p>No subjects added yet. Add your first subject to see the timetable preview.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subjects-list">
+                    <h3><i class="fas fa-list"></i> Added Subjects</h3>
+                    <div id="subjectsContainer">
+                        <!-- Subjects will be listed here -->
+                        <div class="empty-list">
+                            No subjects added
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>Timetable Generator &copy; 2023 | Export your schedule as PDF</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
